@@ -1,0 +1,27 @@
+{
+  "name": "alarm-clock",
+  "version": "1.0.0",
+  "description": "三合一闹钟工具 - 闹钟/倒计时/秒表",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.alarmclock.app",
+    "productName": "闹钟工具",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

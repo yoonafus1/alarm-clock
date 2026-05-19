@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>闹钟工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="alarm">⏰ 闹钟</button>
+    <button class="tab-btn" data-tab="countdown">⏳ 倒计时</button>
+    <button class="tab-btn" data-tab="stopwatch">⏱ 秒表</button>
+  </div>
+
+  <!-- Alarm Panel -->
+  <div id="tab-alarm" class="tab-panel active">
+    <div class="panel-header">
+      <h2>闹钟</h2>
+    </div>
+    <div class="alarm-setup">
+      <div class="time-inputs">
+        <select id="alarm-hour"></select>
+        <span class="time-sep">:</span>
+        <select id="alarm-minute"></select>
+        <button id="alarm-add-btn" class="btn-primary">添加闹钟</button>
+      </div>
+    </div>
+    <div class="alarm-list" id="alarm-list">
+      <p class="empty-msg">暂无闹钟</p>
+    </div>
+  </div>
+
+  <!-- Countdown Panel -->
+  <div id="tab-countdown" class="tab-panel">
+    <div class="panel-header">
+      <h2>倒计时</h2>
+    </div>
+    <div class="countdown-setup">
+      <div class="time-inputs">
+        <input type="number" id="cd-hour" min="0" max="99" value="0" class="time-input" />
+        <span class="time-sep">:</span>
+        <input type="number" id="cd-minute" min="0" max="59" value="0" class="time-input" />
+        <span class="time-sep">:</span>
+        <input type="number" id="cd-second" min="0" max="59" value="0" class="time-input" />
+      </div>
+    </div>
+    <div class="display" id="cd-display">00:00:00</div>
+    <div class="controls">
+      <button id="cd-start-btn" class="btn-primary">开始</button>
+      <button id="cd-pause-btn" class="btn-secondary" disabled>暂停</button>
+      <button id="cd-reset-btn" class="btn-secondary">重置</button>
+    </div>
+  </div>
+
+  <!-- Stopwatch Panel -->
+  <div id="tab-stopwatch" class="tab-panel">
+    <div class="panel-header">
+      <h2>秒表</h2>
+    </div>
+    <div class="display" id="sw-display">00:00:00.00</div>
+    <div class="controls">
+      <button id="sw-start-btn" class="btn-primary">开始</button>
+      <button id="sw-lap-btn" class="btn-secondary" disabled>计次</button>
+      <button id="sw-reset-btn" class="btn-secondary">重置</button>
+    </div>
+    <div class="lap-list" id="lap-list"></div>
+  </div>
+
+  <!-- Alarm Overlay -->
+  <div id="alarm-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <div class="overlay-icon">🔔</div>
+      <div class="overlay-time" id="overlay-time"></div>
+      <div class="overlay-actions">
+        <button id="alarm-dismiss-btn" class="btn-primary">停止</button>
+        <button id="alarm-snooze-btn" class="btn-secondary">贪睡 5 分钟</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="alarm.js"></script>
+  <script src="countdown.js"></script>
+  <script src="stopwatch.js"></script>
+</body>
+</html>
